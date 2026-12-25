@@ -292,7 +292,7 @@ html:lang(en) .road-card.next::after{content:"Planned"}
 .sm-shot{font:inherit;text-align:left;padding:0;background:#171612;border:1px solid #ffffff21;color:#fff;border-radius:20px;overflow:hidden;cursor:zoom-in}
 .sm-shot img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .sm-shot.right-focus img{object-position:right center}
-.sm-shot span{display:block;font-size:16px;font-weight:700;padding:18px}
+.sm-shot span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0}
 .sm-shot:is(:hover,:focus-visible){border-color:var(--accent)}
 #smViewer{background:#11100e;border:1px solid #ffffff33;color:white;width:min(930px,96vw);max-width:96vw;max-height:96dvh;border-radius:18px;padding:6px 14px;margin:auto}
 #smViewer::backdrop{background:#000e}
@@ -306,7 +306,7 @@ body:has(#smViewer[open]){overflow:hidden}
 .nav-links a{padding:10px 0;white-space:nowrap}
 section[id]{scroll-margin-top:42px}
 .sm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.sm-shot span{font-size:14px;padding:12px}
+
 }
 
 .all-toggle{display:inline-flex;align-items:center;min-height:42px;padding:3px 0;color:var(--accent);font-size:14px;font-weight:700}
@@ -578,7 +578,7 @@ function showScene(n){
  current=(n+galleryItems.length)%galleryItems.length;
  const card=galleryItems[current],src=card.querySelector('img').src;
  large.src=download.href=src;
- get('smCaption').textContent=(current+1)+' / '+galleryItems.length+' · '+card.textContent.trim();
+ get('smCaption').textContent=(current+1)+' / '+galleryItems.length;
  download.download='StoneMonkey-'+(current+1)+(src.startsWith('data:')?(src.startsWith('data:image/png')?'.png':'.webp'):'.'+src.split('.').pop());
 }
 const grid=document.querySelector('.sm-grid');
